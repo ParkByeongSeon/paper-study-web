@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<!--
+  index.html — 앱의 "뼈대" 파일 (HTML)
+  화면에 어떤 칸·버튼·글자가 있는지 정해요. 모양(색·크기)은 style.css,
+  누르면 일어나는 일은 app.js가 맡아요.
+  "느낌표 두 줄표"로 시작해 "두 줄표 꺾쇠"로 끝나는 글(지금 이 글처럼)은
+  설명(주석)이라서 화면에 나오지 않아요.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논문 공부</title>
+<!-- 웹 앱(아이폰·아이패드: 사파리 → 공유 → 홈 화면에 추가) 설정 (26.12.6.4) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="논문 공부">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css?v=26.12.12.8">
+</head>
+<body>
+<!-- 아이콘 모음 (이 앱을 위해 직접 그린 선 아이콘). 화면에서는 <svg><use href="#i-이름"/></svg>로 불러 씀 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M18.66 9.84 L21.01 10.13 L21.01 13.87 L18.66 14.16 L18.24 15.18 L19.69 17.05 L17.05 19.69 L15.18 18.24 L14.16 18.66 L13.87 21.01 L10.13 21.01 L9.84 18.66 L8.82 18.24 L6.95 19.69 L4.31 17.05 L5.76 15.18 L5.34 14.16 L2.99 13.87 L2.99 10.13 L5.34 9.84 L5.76 8.82 L4.31 6.95 L6.95 4.31 L8.82 5.76 L9.84 5.34 L10.13 2.99 L13.87 2.99 L14.16 5.34 L15.18 5.76 L17.05 4.31 L19.69 6.95 L18.24 8.82 Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5v12A1.5 1.5 0 0 1 17 21H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z"/><path d="M13.5 3v5h5M8.5 12.5h7M8.5 16h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M6 3.5v15.5l4.3-4.1 2.9 6.3 2.6-1.2-2.9-6.2 5.8-.3z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12.5V6.8a1.4 1.4 0 0 1 2.8 0V11M10.8 10V5.3a1.4 1.4 0 0 1 2.8 0V11M13.6 10.5V6.3a1.4 1.4 0 0 1 2.8 0v5.2M16.4 10.2a1.4 1.4 0 0 1 2.8 0v3.6c0 3.9-2.7 6.7-6.6 6.7h-.7c-2.3 0-3.9-1-5.1-2.8l-2.3-3.5a1.5 1.5 0 0 1 2.4-1.8L8 13.6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L9 19l-5 1 1-5z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M4 16l4 4M14.5 5.5l4 4" /></symbol>
+    <symbol id="i-marker" viewBox="0 0 24 24"><path d="M14 4l6 6-7.5 7.5h-3L7 15v-3z"/><path d="M7 15l-3 3h5l1.5-1.5"/><path d="M4 21h16" class="acc"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L11 18H6.5L4 15.5z"/><path d="M9.5 9.5l5 5M11 18h9"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 19h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 4h4M6.5 7l1 12.5A1.5 1.5 0 0 0 9 21h6a1.5 1.5 0 0 0 1.5-1.5L17.5 7M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-memo" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8.5 9h7M8.5 12.5h4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-4.9"/><path d="M19 4v4h-4"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M3 6h9M7.5 4v2M5 6c.5 3 2.6 5.4 5.5 6.5M10 6c-.6 3-2.6 5.6-6 7"/><path d="M12.5 20l3.8-9h1.4l3.8 9M14 17h6"/></symbol>
+    <symbol id="i-zoomin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M10.5 7.5v6M7.5 10.5h6"/></symbol>
+    <symbol id="i-zoomout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M7.5 10.5h6"/></symbol>
+    <symbol id="i-summary" viewBox="0 0 24 24"><path d="M5 5h14M5 9.5h14M5 14h8M5 18.5h5"/><path d="M17.5 13.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5V18c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2z"/><path d="M12 6.5V20"/></symbol>
+  </defs>
+</svg>
+
+<!-- 화면 1: 폴더 목록 -->
+<section id="home" class="screen">
+  <header class="bar">
+    <div class="brand"><span class="logo"><svg class="ic"><use href="#i-book"/></svg></span><h1>논문 공부</h1></div>
+    <button id="newFolderBtn" class="btn primary"><svg class="ic"><use href="#i-plus"/></svg><span>새 폴더</span></button>
+    <button id="settingsBtn" class="iconbtn" data-settings aria-label="설정"><svg class="ic"><use href="#i-tune"/></svg></button>
+  </header>
+  <main class="list-wrap">
+    <!-- 새 버전 알림 (갤럭시 앱·윈도우 프로그램, 26.12.8.7): 공개 다운로드 주소의 최신 버전이 더 새것이면 보여 줌 -->
+    <div id="updBar" class="updbar" hidden>
+      <span id="updText"></span>
+      <button class="btn primary" id="updGet">받기</button>
+      <button class="btn" id="updLater">나중에</button>
+    </div>
+    <p class="lead" id="homeLead"></p>
+    <div id="folderList" class="grid"></div>
+    <!-- 앱 버전: 태블릿 앱이 최신인지 GitHub Releases의 "최신 버전 1.xx"와 비교 -->
+    <p class="ver" id="verHome"></p>
+  </main>
+</section>
+
+<!-- 화면 4: 설정 (번역 방식 · 내 용어 사전) -->
+<section id="settings" class="screen" hidden>
+  <header class="bar">
+    <button class="back iconbtn" data-back aria-label="뒤로"><svg class="ic"><use href="#i-back"/></svg></button>
+    <h1>설정</h1>
+  </header>
+  <main class="list-wrap">
+    <!-- 구글 계정: 로그인하면 내 구글 드라이브 PaperStudy 폴더에 저장, 다른 기기와 맞춤 (26.12.5.3) -->
+    <h2 class="sec">구글 계정 · 기기끼리 맞추기</h2>
+    <div id="account"></div>
+    <h2 class="sec">번역 방식</h2>
+    <label class="opt"><input type="radio" name="mode" value="oss">
+      <span><b>오픈소스 번역</b><br><small>무료 · 인터넷 없이 태블릿 안에서 번역 (Mozilla 번역 모델)</small></span></label>
+    <div class="sub-opts">
+      <label class="opt"><input type="checkbox" id="review">
+        <span><b>무료 AI로 검토</b> (선택)<br><small>오픈소스 번역의 틀린 부분을 무료 AI(Gemini)가 원문과 비교해 고쳐 줘요. Gemini 키 필요</small></span></label>
+    </div>
+    <label class="opt"><input type="radio" name="mode" value="ai">
+      <span><b>AI 번역</b><br><small>논문에 맞게 이해하기 쉽게 번역. 인터넷 필요</small></span></label>
+    <div class="sub-opts">
+      <label class="opt"><input type="radio" name="tier" value="free">
+        <span><b>무료 AI (Gemini)</b> — 기본<br><small>무료 사용 한도가 있어요. 무료 등급에서는 보낸 글이 Google 제품 개선에 쓰일 수 있어요</small></span></label>
+      <label class="opt"><input type="radio" name="tier" value="paid">
+        <span><b>유료 AI (Claude)</b><br><small>연구실 유료 AI(구글 로그인 + 허락된 이메일) 또는 개인 Claude 키. 못 쓰면 알림을 띄우고 무료 AI로 대신 번역해요.
+          지금까지 쓴 금액(앱 계산): <b id="spent"></b></small></span></label>
+    </div>
+
+    <h2 class="sec">AI 키</h2>
+    <p class="sub">키는 이 기기 안에만 저장되고(구글 드라이브에도 올리지 않음), 번역할 때 해당 AI 회사로만 보내져요.</p>
+    <label class="keyrow">Gemini 키 (무료 AI) <small>— 각자 자기 구글 계정으로 무료로 만들어요</small>
+      <input id="geminiKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+    <!-- Gemini 키 만드는 법 (26.12.9.8): 쓰는 사람이 직접 만들어 넣게 -->
+    <details class="howto">
+      <summary>Gemini 키 만드는 법 (1분)</summary>
+      <ol>
+        <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 를 열고 구글 계정으로 로그인</li>
+        <li><b>API 키 만들기</b>(Create API key)를 누름 → 처음이면 약관 동의</li>
+        <li>나온 키(AIza…로 시작)를 복사해 위 칸에 붙여 넣기</li>
+      </ol>
+      <p class="sub">무료예요. 하루·분당 쓸 수 있는 양에 한도가 있고, 무료 등급에서는 보낸 글이 Google 제품 개선에 쓰일 수 있어요. 키는 다른 사람에게 보내지 마세요.</p>
+    </details>
+    <label class="keyrow">Claude 키 (유료 AI) <small>— 선택. 비워 두면 연구실 유료 AI를 써요</small>
+      <input id="claudeKey" type="password" autocomplete="off" placeholder="비워 두기 (개인 키가 있을 때만 sk-ant-…)"></label>
+    <p class="sub">연구실 유료 AI: 구글 로그인하고, 관리자가 내 이메일을 허락 목록에 넣어 주면 키 없이 쓸 수 있어요. 허락되지 않았으면 무료 AI로 대신 번역해요.</p>
+
+    <h2 class="sec">내 용어 사전</h2>
+    <p class="sub">영어 용어와 한국에서 쓰는 한글 용어를 적으면 번역에 <b>heat flux(열유속)</b>처럼 들어가요.
+      한글 칸을 비우면 영어 그대로 둬요. 바꾼 뒤에는 논문 번역 칸의 <b>다시 번역</b>을 눌러야 반영돼요.</p>
+    <div id="glossList"></div>
+    <form id="glossForm" class="row wrap">
+      <input id="gEn" placeholder="영어 (예: heat flux)" autocomplete="off">
+      <input id="gKo" placeholder="한글 (예: 열유속)" autocomplete="off">
+      <button class="btn primary">추가</button>
+    </form>
+    <h2 class="sec">앱 정보</h2>
+    <p class="sub" id="verSettings"></p>
+    <p class="sub"><a href="https://parkbyeongseon.github.io/paper-study-web/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
+  </main>
+</section>
+
+<!-- 화면 2: 폴더 안 논문 목록 -->
+<section id="folder" class="screen" hidden>
+  <header class="bar">
+    <button class="back iconbtn" data-back aria-label="뒤로"><svg class="ic"><use href="#i-back"/></svg></button>
+    <h1 id="folderTitle"></h1>
+    <button class="iconbtn" data-settings aria-label="설정"><svg class="ic"><use href="#i-tune"/></svg></button>
+    <label class="btn primary"><svg class="ic"><use href="#i-plus"/></svg><span>논문 추가</span>
+      <input id="pdfInput" type="file" accept="application/pdf,.pdf,.docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" hidden>
+    </label>
+  </header>
+  <main class="list-wrap">
+    <p class="lead" id="folderLead"></p>
+    <div id="paperList" class="rows"></div>
+  </main>
+</section>
+
+<!-- 화면 3: 논문 읽기 -->
+<section id="reader" class="screen" hidden>
+  <header class="bar">
+    <button class="back iconbtn" data-back aria-label="뒤로"><svg class="ic"><use href="#i-back"/></svg></button>
+    <h1 id="paperTitle"></h1>
+    <!-- 확대·축소: [-] [100%] [+]  (두 손가락으로 벌리거나 오므려도 됨, 100%를 누르면 처음 크기로) -->
+    <div class="zoom">
+      <button id="zoomOut" aria-label="축소"><svg class="ic"><use href="#i-zoomout"/></svg></button>
+      <button id="zoomPct" aria-label="처음 크기로">100%</button>
+      <button id="zoomIn" aria-label="확대"><svg class="ic"><use href="#i-zoomin"/></svg></button>
+    </div>
+    <button id="sumBtn" class="textbtn"><svg class="ic"><use href="#i-summary"/></svg><span>논문 요약</span></button>
+    <button class="hbtn" data-settings><svg class="ic"><use href="#i-tune"/></svg><span>설정</span></button>
+    <!-- 아직 번역하지 않은 논문: [번역하기]를 눌러야 번역 시작 (워드는 안내만) -->
+    <button id="trStart" class="textbtn ghost"><svg class="ic"><use href="#i-translate"/></svg><span>번역하기</span></button>
+    <button id="trBtn" class="hbtn"><svg class="ic"><use href="#i-translate"/></svg><span>번역 설정</span></button>
+    <div id="tabs" class="tabs">
+      <button data-tab="orig">원문</button>
+      <button data-tab="trans">번역</button>
+    </div>
+  </header>
+  <!-- 펜 도구: 평소엔 오른쪽 아래 동그란 버튼 하나로 접혀 있고, 누르면 펼쳐짐 (논문 화면을 가리지 않게)
+       동그란 버튼에는 지금 고른 도구 아이콘과 색이 보임 -->
+  <button id="penFab" class="penfab" aria-label="펜 도구 열기"><svg class="ic"><use href="#i-cursor"/></svg></button>
+  <!-- 펼쳐지는 펜 판: 커서 / 볼펜 / 연필 / 형광펜 / 지우개 / 되돌리기 + (펜일 때) 색·굵기·진함 -->
+  <div id="tools" class="tools" hidden>
+    <div class="toolrow">
+      <button data-tool="null"><svg class="ic"><use href="#i-cursor"/></svg><span>커서</span></button>
+      <button data-tool="pen"><svg class="ic"><use href="#i-pen"/></svg><span>볼펜</span></button>
+      <button data-tool="pencil"><svg class="ic"><use href="#i-pencil"/></svg><span>연필</span></button>
+      <button data-tool="hl"><svg class="ic"><use href="#i-marker"/></svg><span>형광펜</span></button>
+      <button data-tool="eraser"><svg class="ic"><use href="#i-eraser"/></svg><span>지우개</span></button>
+      <i class="sep"></i>
+      <button id="undo"><svg class="ic"><use href="#i-undo"/></svg><span>되돌리기</span></button>
+    </div>
+    <!-- 펜을 골랐을 때만 나오는 설정: 색 · 굵기 · 진함 -->
+    <div id="penOpts" class="toolrow opts">
+      <span id="swatches" class="swatches"></span>
+      <label>굵기 <input id="size" type="range" min="1" max="10" step="1"> <b id="sizeVal"></b></label>
+      <label>진함 <input id="alpha" type="range" min="10" max="100" step="5"> <b id="alphaVal"></b></label>
+    </div>
+  </div>
+  <!-- 번역 관련 알림 (예: 유료버전 사용 불가) -->
+  <div id="trNotice" class="notice" hidden><span></span><button aria-label="알림 닫기"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="panes">
+    <div id="origPane" class="pane"></div>
+    <div id="transPane" class="pane trans"></div>
+  </div>
+</section>
+
+<!-- 번역 여부 묻는 창 -->
+<!-- 번역 설정 창 (예전에 번역 칸 위에 있던 버튼 줄 → 번역본을 가리지 않게 창으로 옮김) -->
+<div id="trSheet" class="overlay" hidden>
+  <div class="sheet"><i class="grab"></i>
+    <p class="sheet-name">번역 설정</p>
+    <div id="aiBar" class="aibar"></div>
+    <div class="row"><button class="btn primary" data-close>닫기</button></div>
+  </div>
+</div>
+
+<!-- 논문 요약 창: [논문 요약 · 경계조건 및 표 · 방법론] × [유료 AI · 무료 AI · AI 없이] -->
+<div id="sumSheet" class="overlay" hidden>
+  <div class="sheet wide"><i class="grab"></i>
+    <div class="sumhead">
+      <p class="sheet-name">논문 요약</p>
+      <!-- 무엇을 만들지 -->
+      <div class="seg" id="sumKind">
+        <button data-kind="summary" aria-pressed="true">논문 요약</button>
+        <button data-kind="params" aria-pressed="false">경계조건 및 표</button>
+        <button data-kind="method" aria-pressed="false">방법론</button>
+      </div>
+    </div>
+    <!-- 어떻게 만들지 (AI 선택은 따로) -->
+    <div class="setrow" id="sumEngine"><span class="lbl">만드는 방법</span><div class="seg">
+      <button data-eng="paid">유료 AI (Claude)</button>
+      <button data-eng="free">무료 AI (Gemini)</button>
+      <button data-eng="none">AI 없이 (오픈소스)</button>
+    </div></div>
+    <p class="sub" id="sumHint"></p>
+    <div id="sumBody" class="sumbody"></div>
+    <div class="row">
+      <button class="btn" data-close>닫기</button>
+      <button class="btn primary" id="sumMake"><svg class="ic"><use href="#i-refresh"/></svg><span>만들기</span></button>
+    </div>
+  </div>
+</div>
+
+
+<!-- 글을 선택하면 뜨는 버튼 -->
+<div id="selBar" class="selbar" hidden>
+  <button id="copyBtn"><svg class="ic"><use href="#i-copy"/></svg><span>복사</span></button>
+  <button id="memoBtn"><svg class="ic"><use href="#i-memo"/></svg><span>메모</span></button>
+</div>
+
+<!-- 메모 쓰기·보기 창 -->
+<div id="memoSheet" class="overlay" hidden>
+  <div class="sheet"><i class="grab"></i>
+    <blockquote id="memoQuote" class="quote"></blockquote>
+    <textarea id="memoText" rows="4" placeholder="메모를 적어 주세요"></textarea>
+    <div class="row">
+      <button class="btn" id="memoDel">삭제</button>
+      <button class="btn" id="memoClose">닫기</button>
+      <button class="btn primary" id="memoSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ⚙ 설정 메뉴 (폴더·논문마다): 아래에서 올라오는 선택 창 -->
+<div id="menuSheet" class="overlay" hidden>
+  <div class="sheet"><i class="grab"></i>
+    <p class="sheet-name" id="menuTitle"></p>
+    <div id="menuList" class="menulist"></div>
+  </div>
+</div>
+
+<!-- 이름 수정 창 -->
+<div id="nameSheet" class="overlay" hidden>
+  <div class="sheet"><i class="grab"></i>
+    <p class="sheet-name" id="nameTitle"></p>
+    <input id="nameInput" class="nameinput" autocomplete="off">
+    <div class="row">
+      <button class="btn" id="nameCancel">취소</button>
+      <button class="btn primary" id="nameOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 지우기 전에 한 번 더 묻는 창 -->
+<!-- 다운로드·공유 파일을 만드는 동안 보이는 "기다려 주세요" 창 -->
+<div id="busy" class="overlay busy" hidden>
+  <div class="busybox"><div class="spin"></div><p id="busyText"></p></div>
+</div>
+<div id="confirm" class="overlay" hidden>
+  <div class="sheet"><i class="grab"></i>
+    <p class="sheet-name" id="confirmTitle"></p>
+    <p id="confirmDetail" class="sub"></p>
+    <div class="row">
+      <button class="btn" data-ok="0">취소</button>
+      <button class="btn danger" data-ok="1">삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- 오픈소스로 번역한 쪽을 AI로 다시 번역할지 묻는 창 (26.12.3.1) -->
+<div id="aiRedo" class="overlay" hidden>
+  <div class="sheet"><i class="grab"></i>
+    <p class="sheet-name" id="aiRedoTitle"></p>
+    <p class="sub">이 쪽만 AI로 새로 번역해서 새 번역 쪽으로 바꿔요. 다른 쪽은 그대로예요.</p>
+    <div class="col">
+      <button class="btn primary" data-pick="paid">유료 AI (Claude)로 번역</button>
+      <button class="btn" data-pick="free">무료 AI (Gemini)로 번역</button>
+      <button class="btn" data-pick="">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- 잠깐 떴다 사라지는 안내 글 (예: "복사했어요") -->
+<div id="toast" class="toast" hidden></div>
+
+<!-- 워드 파일을 화면 밖에서 먼저 그려 보는 곳 (쪽 크기를 재고 나서 논문 화면으로 옮김) -->
+<div id="docxSrc" aria-hidden="true"></div>
+<script src="version.js?v=26.12.12.8"></script>
+<script src="pdf.min.js"></script>
+<script src="pdf-lib.min.js"></script>
+<!-- 워드(.docx) 열기 (26.12.7.5): jszip = 워드 파일(압축) 풀기, docx-preview = 워드 쪽 모양 그대로 화면에 그리기 -->
+<script src="jszip.min.js"></script>
+<script src="docx-preview.min.js"></script>
+<script src="app.js?v=26.12.12.8"></script>
+</body>
+</html>

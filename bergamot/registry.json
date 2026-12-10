@@ -1,0 +1,23 @@
+{
+ "enko": {
+  "model": {
+   "name": "bergamot/model.enko.intgemm.alphas.bin",
+   "expectedSha256Hash": "ffe5ef2ce3f2e944055e35310bab186f6a70d533a0ee4394adf716a0e383afbb"
+  },
+  "lex": {
+   "name": "bergamot/lex.50.50.enko.s2t.bin",
+   "expectedSha256Hash": "96efba97d4bb93ab362e5569bea0f115184d2f68d63b67305ee663c18e32fbeb"
+  },
+  "srcvocab": {
+   "name": "bergamot/srcvocab.enko.spm",
+   "expectedSha256Hash": "8d4e3141868efd410eb86c2b60d41aa6bc6b46e4c4b2c0b85e3792493c69d802"
+  },
+  "trgvocab": {
+   "name": "bergamot/trgvocab.enko.spm",
+   "expectedSha256Hash": "2ece21b28dd7022d36127d17423a74dabf544787dfc1cf614f7b565f93a4a1d3"
+  },
+  "config": {
+   "gemm-precision": "int8shiftAlphaAll"
+  }
+ }
+}

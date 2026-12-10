@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- privacy.html — 개인정보처리방침 (구글 로그인 "게시"에 필요한 공개 안내 페이지, 26.12.7.6) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논문 공부 — 개인정보처리방침</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:760px;margin:0 auto;padding:28px 20px 60px;line-height:1.75;color:#1b2333;background:#f6f4ef}
+  h1{font-size:24px;color:#1f3a5f;margin:0 0 6px} h2{font-size:17px;color:#1f3a5f;margin:28px 0 6px}
+  .sub{color:#5b6475;font-size:14px} ul{padding-left:22px} code{background:#ebe7de;padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>논문 공부 — 개인정보처리방침</h1>
+<p class="sub">시행일: 2026년 12월 6일 · 앱 주소: <a href="https://parkbyeongseon.github.io/paper-study-web/">https://parkbyeongseon.github.io/paper-study-web/</a></p>
+
+<p>"논문 공부"(이하 앱)는 논문 PDF·워드 파일을 읽고, 번역·요약하고, 펜으로 표시하며 공부하는 개인용 앱입니다.
+앱을 만든 사람은 별도의 서버를 운영하지 않으며, 사용자의 자료를 따로 모으거나 보관하지 않습니다.</p>
+
+<h2>1. 이 기기 안에 저장되는 것</h2>
+<ul>
+  <li>사용자가 넣은 논문 파일(PDF·워드), 폴더·논문 이름, 번역 결과, 펜·형광펜 표시, 메모, 요약, 설정</li>
+  <li>사용자가 직접 넣은 AI 키(Gemini·Claude) — 이 기기 안에만 저장되고, 구글 드라이브에도 올리지 않습니다</li>
+</ul>
+
+<h2>2. 구글 로그인과 구글 드라이브</h2>
+<ul>
+  <li>구글 로그인은 선택 사항이며, 여러 기기에서 같은 자료를 쓰기 위해서만 사용합니다.</li>
+  <li>앱이 요청하는 권한은 <code>https://www.googleapis.com/auth/drive.file</code> 하나뿐입니다.
+      이 권한으로는 앱이 직접 만든 파일만 보고 고칠 수 있으며, 사용자 드라이브의 다른 파일은 볼 수 없습니다.</li>
+  <li>위 1번의 자료(AI 키 제외)는 <b>로그인한 사용자 본인의 구글 드라이브 "PaperStudy" 폴더</b>에 저장됩니다.
+      이 자료는 앱을 만든 사람에게 전송되지 않습니다.</li>
+  <li>앱은 드라이브 계정의 이메일 주소를 "누구로 로그인했는지" 화면에 보여 주는 데만 사용합니다.</li>
+  <li>구글 사용자 데이터는 위 목적(사용자 본인의 자료 저장·불러오기) 외에는 사용하지 않으며, 다른 사람에게 판매하거나 넘기지 않습니다.
+      광고에 사용하지 않습니다.</li>
+</ul>
+
+<h2>3. AI 번역·요약을 쓸 때</h2>
+<ul>
+  <li>사용자가 AI 번역·요약을 고르면, 논문 글이 사용자가 고른 AI 회사로 직접 보내집니다:
+      무료 AI는 Google(Gemini API), 유료 AI는 Anthropic(Claude API). 각 회사의 개인정보처리방침이 적용됩니다.</li>
+  <li>"AI 없이(오픈소스)"를 고르면 글이 밖으로 나가지 않고 기기 안에서 처리됩니다.</li>
+</ul>
+
+<h2>4. 지우는 방법</h2>
+<ul>
+  <li>앱 설정 → 구글 계정 → <b>[드라이브의 내 자료 모두 지우기]</b>: 드라이브의 PaperStudy 폴더를 지우고 로그아웃합니다.</li>
+  <li>구글 드라이브 웹에서 PaperStudy 폴더를 직접 지울 수도 있습니다.</li>
+  <li>구글 계정 → 보안 → 연결된 서드 파티 앱에서 "논문 공부"의 접근 권한을 언제든 없앨 수 있습니다.</li>
+  <li>기기 안의 자료는 앱을 지우면(웹 앱은 사이트 데이터를 지우면) 함께 지워집니다.</li>
+</ul>
+
+<h2>5. 문의</h2>
+<p>박병선 · <a href="mailto:a90985220@gmail.com">a90985220@gmail.com</a></p>
+
+<hr>
+<h2>Privacy Policy (English summary)</h2>
+<p>"논문 공부" (Paper Study) is a personal study app for reading, translating, summarizing and annotating papers.
+The developer runs no server and does not collect user data. Files, annotations and settings are stored on the user's device and,
+only if the user signs in with Google, in a "PaperStudy" folder in the user's own Google Drive using the
+<code>drive.file</code> scope (access only to files created by the app). Google user data is used solely to store and load the
+user's own app data; it is not shared, sold, or used for advertising. When the user chooses AI translation, text is sent directly
+to the selected provider (Google Gemini API or Anthropic Claude API) using the user's own API key. Users can delete their data
+in the app (Settings → Google account → delete all my data on Drive) or revoke access in their Google Account at any time.
+Contact: a90985220@gmail.com</p>
+</body>
+</html>
